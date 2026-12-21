@@ -1,0 +1,13 @@
+HD FITNESS — VERSÃO CORRIGIDA
+
+Conteúdo:
+- index.html
+- pasta assets/ com as imagens extraídas do HTML original
+
+Como atualizar no GitHub:
+1. Abra o repositório joaovictor135/hd.
+2. Substitua o index.html pelo arquivo desta pasta.
+3. Envie também a pasta assets completa, mantendo os nomes dos arquivos.
+4. Faça o commit e aguarde o GitHub Pages publicar.
+
+Importante: não envie somente o index.html. As imagens agora são arquivos separados e precisam ficar na pasta assets/.
