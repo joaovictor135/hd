@@ -1,0 +1,24 @@
+HD FITNESS — VERSÃO ATUALIZADA
+
+Conteúdo:
+- index.html: página principal atualizada.
+- assets/: imagens e logotipo utilizados pelo HTML.
+
+COMO PUBLICAR
+1. Extraia todos os arquivos do ZIP.
+2. Abra a pasta extraída e confirme que index.html está no mesmo nível da pasta assets.
+3. Envie/substitua index.html e a pasta assets no repositório do site.
+4. Preserve os nomes dos arquivos da pasta assets.
+
+ALTERAÇÕES NESTA VERSÃO
+- Ajustei o texto do botão do formulário para não prometer que a mensagem será preenchida automaticamente.
+- Melhorei o aviso de status: informa quando o WhatsApp abre e quando a mensagem é copiada ou se a cópia automática falha.
+- Ajustei o autocomplete do campo de nome.
+- Respeitei a preferência do sistema por movimento reduzido e escondi o botão de pausa quando a animação já está desativada.
+- Adicionei uma verificação defensiva para a galeria não iniciar se algum controle necessário estiver ausente.
+
+OBSERVAÇÕES IMPORTANTES
+- O link curto atual do WhatsApp (wa.me/message/...) não permite inserir o texto pré-preenchido nesta implementação. Por isso, o site abre a conversa e copia a mensagem; o visitante precisa colá-la.
+- Confirme se os nomes e cargos exibidos na seção Equipe são reais e autorizados.
+- Confirme preços, condições dos planos, endereço, horários e feriados com a academia.
+- A validação realizada foi estática: IDs, links internos, presença dos arquivos de imagem e sintaxe JavaScript. Não foi feito teste visual em navegadores ou celulares reais.
