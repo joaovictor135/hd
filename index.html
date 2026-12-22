@@ -839,101 +839,27 @@ dialog.lbox::backdrop{background:rgba(0,0,0,.93)}
 })();
 </script>
 <script>
-(function () {
-  var f = document.getElementById('form');
-  if (!f) return;
+const form = document.getElementById('form');
 
-  var WA = 'https://wa.me/message/B347DGNVNRCWF1';
-  var ids = ['nome', 'obj', 'hor'];
-  var msgBox = document.getElementById('msg');
-  var ready = document.getElementById('ready');
-  var status = document.getElementById('wa-status');
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
 
-  function bad(k, t) {
-    var field = document.getElementById('f-' + k);
-    var err = document.getElementById('e-' + k);
-    err.textContent = t;
-    document.getElementById('g-' + k).classList.toggle('bad', !!t);
-    field.setAttribute('aria-invalid', String(!!t));
-    if (t) field.setAttribute('aria-describedby', err.id);
-    else field.removeAttribute('aria-describedby');
-  }
+  const nome = document.getElementById('nome').value;
+  const objetivo = document.getElementById('objetivo').value;
+  const horario = document.getElementById('horario').value;
 
-  ids.forEach(function (k) {
-    var field = document.getElementById('f-' + k);
-    ['input', 'change'].forEach(function (ev) {
-      field.addEventListener(ev, function () { bad(k, ''); });
-    });
-  });
+  const mensagem =
+    `Olá! Meu nome é ${nome}.\n` +
+    `Meu objetivo: ${objetivo}.\n` +
+    `Melhor horário: ${horario}.\n` +
+    `Gostaria de saber mais sobre a HD Fitness!`;
 
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nome = document.getElementById('f-nome').value.trim();
-    var obj = document.getElementById('f-obj').value;
-    var hor = document.getElementById('f-hor').value;
-    var ok = true;
+  const telefone = '5541999999999'; // Substitua pelo número real
 
-    if (nome.length < 2) {
-      bad('nome', 'Digite seu nome.');
-      ok = false;
-    }
-    if (!obj) {
-      bad('obj', 'Escolha um objetivo.');
-      ok = false;
-    }
-    if (!hor) {
-      bad('hor', 'Escolha um horário.');
-      ok = false;
-    }
-    if (!ok) {
-      var first = f.querySelector('.bad input, .bad select');
-      if (first) first.focus();
-      return;
-    }
+  const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
 
-    var msg = 'Olá! Meu nome é ' + nome + '. Quero agendar uma aula experimental na HD Fitness. Objetivo: ' + obj.toLowerCase() + '. Melhor horário: ' + hor.toLowerCase() + '.';
-    msgBox.value = msg;
-    ready.hidden = false;
-    window.open(WA, '_blank', 'noopener');
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(msg).then(function () {
-        if (status) status.textContent = 'Mensagem copiada. Agora é só colar no campo da conversa do WhatsApp.';
-      }).catch(function () {
-        if (status) status.textContent = 'Não foi possível copiar automaticamente. Use o botão “Copiar mensagem” e cole no WhatsApp.';
-      });
-    }
-
-    ready.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    if (status) status.textContent = 'O WhatsApp foi aberto. Copie a mensagem abaixo e cole na conversa.';
-    if (status) status.focus();
-  });
-
-  document.getElementById('copy').addEventListener('click', function () {
-    var b = this;
-    msgBox.focus();
-    msgBox.select();
-
-    function fallback() {
-      try {
-        var copied = document.execCommand('copy');
-        b.textContent = copied ? 'Mensagem copiada' : 'Selecione e copie o texto';
-      } catch (x) {
-        b.textContent = 'Selecione e copie o texto';
-      }
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(msgBox.value).then(function () {
-        b.textContent = 'Mensagem copiada';
-      }).catch(fallback);
-    } else {
-      fallback();
-    }
-
-    setTimeout(function () { b.textContent = 'Copiar mensagem'; }, 2500);
-  });
-})();
+  window.open(url, '_blank');
+});
 </script>
 <script>
 (function () {
